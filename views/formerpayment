@@ -1,0 +1,316 @@
+<%- include('partials/dashboardHeader')%>
+
+<head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="description" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="keywords" content="investment, Forex, Trading, Bitcoin, Cryptocurrency, Global investment, Live Trade, Trading class, indics">
+    <meta name="author" content="Paul HubWeb & Tech">
+    <meta name="theme-color" content="#313131">
+    <!-- Site Properties -->
+    <title>Make Payment</title>
+    <link rel="shortcut icon" href="../img/Signals-Alert-3.png" type="image/x-icon">
+    <link rel="apple-touch-icon-precomposed" href="../img/Signals-Alert-3.png">
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <!-- css -->
+    <link rel="stylesheet" href="assets/accountVerification.css">
+    <link rel="stylesheet" href="assets/photoUplod.css">
+    <link rel="stylesheet" href="assets/personalInformation.css">
+    <!-- Typography CSS -->
+    <link rel="stylesheet" href="css/typography.css">
+    <!-- Style CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Responsive CSS -->
+    <link rel="stylesheet" href="css/responsive.css">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #000;
+            color: #dbdbdb;
+        }
+
+        .header {
+            overflow: none;
+            background-color: none;
+            padding: 20px 10px;
+            padding-left: 5px;
+            position: fixed;
+        }
+
+        .header a.logo {
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .header-center {
+            float: left;
+        }
+
+        @media screen and (max-width: 500px) {
+            .header a {
+                float: none;
+                display: block;
+                text-align: left;
+            }
+
+            .header-right {
+                float: none;
+            }
+        }
+
+        .card-body {
+            padding: 2rem;
+        }
+
+        /* Responsive image styling */
+        .avatar-img {
+            width: 100%;
+            max-width: 150px;
+            height: auto;
+            object-fit: contain;
+        }
+
+        @media screen and (max-width: 768px) {
+            .avatar-img {
+                max-width: 120px;
+            }
+        }
+
+        @media screen and (max-width: 576px) {
+            .avatar-img {
+                max-width: 100px;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,600,700" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif !important;
+        }
+    </style>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <!-- SweetAlert for notifications -->
+    <link href="/plugins/sweetalerts/sweetalert.css" rel="stylesheet" type="text/css" />
+</head>
+
+<body class="sidebar-main-active right-column-fixed" style="background-color:#000; color:#dbdbdb;">
+    <!-- Navbar -->
+    <section class="navbar-top">
+        <div class="container">
+            <div class="navbar-left">
+                <a href="/navbarPage"><img src="assets/vector/hamburger.svg" alt="MENU" class="hamburger" id="btn"></a>
+            </div>
+            <div class="navbar-right"></div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="jumbotron">
+        <div class="container">
+            <div class="content">
+                <p class="writer">Make Payment</p>
+                <hr />
+                <%= include ("./partials/messages"); %>
+                <div class="row">
+                    <div class="col-12">
+                        <div class="card">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div class="avatar avatar-lg text-bg-gray-300 d-flex align-items-center justify-content-center">
+                                        <img src="/storage/app/public/photos/FBHIJd8uLSJQNe5oXHfc9d8zQRNdmAlPZdqELsra.png" alt="MatchlessFxMiner" class="w-25">
+                                    </div>
+                                    <div>
+                                        <h1 id="depositAmount">$0</h1>
+                                    </div>
+                                </div>
+                                <h3 class="card-title mt-3 mb-0" id="depositMethod">Method</h3>
+                                <span class="text-muted m-0 p-0" id="depositMethodSpan">Method</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-12 mt-4">
+                        <div class="card">
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-8 offset-md-2">
+                                        <div class="p-2 shadow-lg card p-md-4">
+                                            <div class="alert alert-modern alert-primary">
+                                                <span class="badge badge-success badge-pill">Your payment method</span>
+                                                <span class="alert-content" id="depositMethodAlert">Method</span>
+                                            </div>
+                                            <div class="card-body">
+                                                <h6>You are to make payment of <strong id="depositAmountStrong">$0</strong> using your selected payment method.</h6>
+                                                <!-- Wallet Information -->
+                                                <div id="walletAddresses">
+                                                    <div class="mb-3 form-group" id="bitcoin-info" style="display: none;">
+                                                        <h6 class="mt-4"><strong>Bitcoin Address:</strong></h6>
+                                                        <div class="input-group">
+                                                            <input type="text" class="form-control" id="btcInput" value="1BYv2c6E6NM8DAqq2atiz3C8AvTtVLZEmg" readonly>
+                                                            <div class="input-group-append">
+                                                                <button class="btn btn-outline-success" onclick="copyAddress('btcInput')" type="button"><i class="fas fa-copy"></i></button>
+                                                            </div>
+                                                        </div>
+                                                        <small><strong>Network Type:</strong> BTC</small><br>
+                                                        <img src="../wp-admin/uploads/BTC.jpg" alt="Bitcoin QR Code" class="avatar-img mt-2">
+                                                    </div>
+                                                    <div class="mb-3 form-group" id="ethereum-info" style="display: none;">
+                                                        <h6 class="mt-4"><strong>Ethereum Address:</strong></h6>
+                                                        <div class="input-group">
+                                                            <input type="text" class="form-control" id="ethInput" value="0x7a96add3cffabe80af387480de0838f0636869e4" readonly>
+                                                            <div class="input-group-append">
+                                                                <button class="btn btn-outline-success" onclick="copyAddress('ethInput')" type="button"><i class="fas fa-copy"></i></button>
+                                                            </div>
+                                                        </div>
+                                                        <small><strong>Network Type:</strong> ERC20</small><br>
+                                                        <img src="../wp-admin/uploads/ETH.jpg" alt="Ethereum QR Code" class="avatar-img mt-2">
+                                                    </div>
+                                                    <div class="mb-3 form-group" id="usdt-info" style="display: none;">
+                                                        <h6 class="mt-4"><strong>USDT Address:</strong></h6>
+                                                        <div class="input-group">
+                                                            <input type="text" class="form-control" id="usdtInput" value="TNY8DHvr5bdkPtHVqyYDTkB4DjrEgDp2RE" readonly>
+                                                            <div class="input-group-append">
+                                                                <button class="btn btn-outline-success" onclick="copyAddress('usdtInput')" type="button"><i class="fas fa-copy"></i></button>
+                                                            </div>
+                                                        </div>
+                                                        <small><strong>Network Type:</strong> TRC20</small><br>
+                                                        <img src="../wp-admin/uploads/TRON.jpg" alt="USDT QR Code" class="avatar-img mt-2">
+                                                    </div>
+                                                </div>
+                                                <!-- Payment Form -->
+                                                <form method="post" action="/payment/<%=user._id%>" enctype="multipart/form-data" id="paymentForm" class="was-validated">
+                                                    <div class="form-group mt-4">
+                                                        <label for="image" class="form-label">Upload Payment Proof</label>
+                                                        <input type="file" name="image" id="image" class="form-control col-lg-8" accept="image/*" required>
+                                                    </div>
+                                                    <div class="form-group mt-4">
+                                                        <label for="narration" class="form-label">Description</label>
+                                                        <textarea name="narration" id="narration" cols="30" rows="3" maxlength="20" class="form-control" placeholder="Narration"></textarea>
+                                                    </div>
+                                                    <input type="hidden" name="amount" id="formAmount">
+                                                    <input type="hidden" name="type" id="formType">
+                                                    <div class="form-group mt-4">
+                                                        <input type="submit" class="btn btn-primary" value="Mark as Completed">
+                                                    </div>
+                                                </form>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <%- include('partials/dashboardFooter')%>
+
+        <!-- Scripts -->
+        <script src="js/jquery.min.js"></script>
+        <script src="js/popper.min.js"></script>
+        <script src="js/bootstrap.min.js"></script>
+        <script src="js/jquery.appear.js"></script>
+        <script src="js/countdown.min.js"></script>
+        <script src="js/waypoints.min.js"></script>
+        <script src="js/jquery.counterup.min.js"></script>
+        <script src="js/wow.min.js"></script>
+        <script src="js/apexcharts.js"></script>
+        <script src="js/slick.min.js"></script>
+        <script src="js/select2.min.js"></script>
+        <script src="js/owl.carousel.min.js"></script>
+        <script src="js/jquery.magnific-popup.min.js"></script>
+        <script src="js/smooth-scrollbar.js"></script>
+        <script src="js/lottie.js"></script>
+        <script src="js/core.js"></script>
+        <script src="js/charts.js"></script>
+        <script src="js/animated.js"></script>
+        <script src="js/kelly.js"></script>
+        <script src="js/maps.js"></script>
+        <script src="js/worldLow.js"></script>
+        <script src="js/style-customizer.js"></script>
+        <script src="js/chart-custom.js"></script>
+        <script src="js/custom.js"></script>
+        <script src="plugins/sweetalerts/sweetalert2.min.js"></script>
+        <script src="plugins/sweetalerts/promise-polyfill.js"></script>
+        <script src="themes/dashly/assets/ext/dist/toastr.min.js"></script>
+        
+        <script>
+    $(document).ready(function() {
+        try {
+            // Retrieve data from sessionStorage
+            const amount = sessionStorage.getItem('depositAmount') || '0';
+            const method = sessionStorage.getItem('depositMethod') || 'Unknown';
+
+            // Debugging: Log values to console
+            console.log('Retrieved from sessionStorage:', { amount, method });
+
+            // Update page elements
+            $('#depositAmount').text(`$${amount}`);
+            $('#depositAmountStrong').text(`$${amount}`);
+            $('#depositMethod').text(method);
+            $('#depositMethodSpan').text(method);
+            $('#depositMethodAlert').text(method);
+            $('#formAmount').val(amount);
+            $('#formType').val(method);
+
+            // Show only the relevant wallet address and QR code
+            $('#bitcoin-info, #ethereum-info, #usdt-info').hide();
+            switch (method) {
+                case 'Bitcoin':
+                    $('#bitcoin-info').show();
+                    break;
+                case 'Ethereum':
+                    $('#ethereum-info').show();
+                    break;
+                case 'USDT':
+                    $('#usdt-info').show();
+                    break;
+                default:
+                    console.warn('Unknown payment method:', method);
+                    toastr.error('Invalid payment method selected.');
+            }
+
+            // Handle form submission
+            $('#paymentForm').on('submit', function(e) {
+                const image = $('#image')[0].files[0];
+                if (!image) {
+                    e.preventDefault();
+                    toastr.error('Please upload a proof of payment.');
+                }
+            });
+
+            // Clear sessionStorage after loading to prevent stale data
+            sessionStorage.removeItem('depositAmount');
+            sessionStorage.removeItem('depositMethod');
+        } catch (error) {
+            console.error('Error in payment page script:', error);
+            toastr.error('An error occurred while loading payment details.');
+        }
+    });
+
+    // Copy address function
+    function copyAddress(inputId) {
+        try {
+            const copyText = document.getElementById(inputId);
+            copyText.select();
+            copyText.setSelectionRange(0, 99999); // For mobile devices
+            document.execCommand('copy');
+            Swal.fire('Copied', copyText.value, 'success');
+        } catch (error) {
+            console.error('Error copying address:', error);
+            Swal.fire('Error', 'Failed to copy address.', 'error');
+        }
+    }
+</script>
+
+</body>
+</html>

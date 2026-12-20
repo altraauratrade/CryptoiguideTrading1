@@ -1,0 +1,259 @@
+<%- include('partials/dashboardHeader')%>
+
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.0-beta1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-0evHe/X+R7YkIZDRvuzKMRqM+OrBnVFBL6DOitfPri4tjfHxaWutUpFmBp4vmVor" crossorigin="anonymous" />
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <!-- SweetAlert for notifications -->
+    <link href="../plugins/sweetalerts/sweetalert.css" rel="stylesheet" type="text/css" />
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,600,700" rel="stylesheet" />
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="assets/depositMethod.css" />
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif !important;
+            background-image: radial-gradient(circle, rgba(0,0,0,1) 4%, rgba(121,123,135,1) 32%, rgba(0,0,0,1) 100%);
+        }
+
+        .jumbotron {
+            background-color: black;
+            padding-top: 80px;
+        }
+
+        .writer {
+            color: white;
+            font-size: 2rem;
+            font-weight: bold;
+        }
+
+        .title {
+            color: white;
+        }
+
+        .form-control, .btn-secondary, .input, .textarea {
+            background-color: #2a2a2a;
+            border-color: #444;
+            color: #dbdbdb;
+        }
+
+        .form-control:focus, .input:focus, .textarea:focus {
+            background-color: #2a2a2a;
+            border-color: #666;
+            color: #dbdbdb;
+            box-shadow: 0 0 5px rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-main {
+            background-color: #007bff;
+            border-color: #007bff;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn-main:hover {
+            background-color: #0056b3;
+            border-color: #0056b3;
+        }
+
+        .form-check-label {
+            color: white;
+        }
+
+        .alert {
+            margin-bottom: 20px;
+        }
+
+        /* Responsive Adjustments */
+        @media screen and (max-width: 768px) {
+            .writer {
+                font-size: 1.5rem;
+            }
+
+            .title {
+                font-size: 1.25rem;
+            }
+
+            .input, .textarea, .btn-main {
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+    <title>Withdrawal</title>
+</head>
+
+<body>
+    <!-- Navbar -->
+    <section class="navbar-top">
+        <div class="container">
+            <div class="navbar-left">
+                <a href="/navbarPage"><img src="assets/vector/hamburger.svg" alt="hamburger" class="hamburger" id="btn" /></a>
+            </div>
+            <div class="navbar-right"></div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="jumbotron">
+        <div class="container">
+            <div class="withdrawalContent">
+                <p class="writer">Withdrawal</p>
+                <hr class="bg-light" />
+                <!-- Flash Messages -->
+                <%- include('./partials/messages') %>
+                <h1 class="title fw-semibold mt-3 mb-4">Withdrawal Method</h1>
+                <p class="title fw-sm mt-3 mb-4" id="available">Eligible to withdraw <%= user.profit %></p>
+
+                <form action="/widthdraw/<%= user._id %>" method="post" autocomplete="off" id="withdrawal-form" class="was-validated">
+                    <div class="mb-3">
+                        <select name="type" id="type" class="form-control paymentMethod" required>
+                            <option value="">---Select Method---</option>
+                            <option value="Bitcoin">Bitcoin</option>
+                            <option value="Ethereum">Ethereum</option>
+                            <option value="Litecoin">Litecoin</option>
+                            <option value="BitcoinCash">BitcoinCash</option>
+                            <option value="Skrill">Skrill</option>
+                            <option value="Bank Transfer">Bank Transfer</option>
+                        </select>
+                    </div>
+                    <div class="mb-3" id="field1" style="display: none;">
+                        <label for="bitcoin_address" class="label text-white">Bitcoin Wallet:</label>
+                        <input type="text" name="bitcoin_address" id="bitcoin_address" class="form-control input" placeholder="BTC wallet Address" />
+                    </div>
+                    <div class="mb-3" id="field2" style="display: none;">
+                        <label for="ethereum_address" class="label text-white">Ethereum Wallet:</label>
+                        <input type="text" name="ethereum_address" id="ethereum_address" class="form-control input" placeholder="Ethereum wallet Address" />
+                    </div>
+                    <div class="mb-3" id="field3" style="display: none;">
+                        <label for="litecoin_address" class="label text-white">Litecoin Wallet:</label>
+                        <input type="text" name="litecoin_address" id="litecoin_address" class="form-control input" placeholder="Litecoin wallet Address" />
+                    </div>
+                    <div class="mb-3" id="field4" style="display: none;">
+                        <label for="bitcoincash_address" class="label text-white">BitcoinCash Wallet:</label>
+                        <input type="text" name="bitcoincash_address" id="bitcoincash_address" class="form-control input" placeholder="BitcoinCash wallet Address" />
+                    </div>
+                    <div class="mb-3" id="field5" style="display: none;">
+                        <label for="skrill_email" class="label text-white">Skrill:</label>
+                        <input type="text" name="skrill_email" id="skrill_email" class="form-control input" placeholder="Skrill Email" />
+                    </div>
+                    <div class="mb-3" id="field7" style="display: none;">
+                        <label for="bank_name" class="label text-white">Bank Name:</label>
+                        <input type="text" name="bank_name" id="bank_name" class="form-control input" placeholder="Bank Name" />
+                    </div>
+                    <div class="mb-3" id="field8" style="display: none;">
+                        <label for="account_number" class="label text-white">Account Number:</label>
+                        <input type="text" name="account_number" id="account_number" class="form-control input" placeholder="Account Number" />
+                    </div>
+                    <div class="mb-3" id="field9" style="display: none;">
+                        <label for="country" class="label text-white">Country:</label>
+                        <input type="text" name="country" id="country" class="form-control input" placeholder="Country" />
+                    </div>
+                    <div class="mb-3" id="field10" style="display: none;">
+                        <label for="swift_code" class="label text-white">Swift Code:</label>
+                        <input type="text" name="swift_code" id="swift_code" class="form-control input" placeholder="Swift Code" />
+                    </div>
+                    <div class="mb-3">
+                        <label for="amount" class="label text-white">Amount ($):</label>
+                        <input type="number" name="amount" id="amount" placeholder="Amount without ($)" class="form-control input" step="0.01" min="0" required />
+                    </div>
+                    <div class="mb-3">
+                        <label for="fees" class="label text-white">Fee:</label>
+                        <input type="text" class="form-control input feeInput" name="fees" id="fees" value="0%" readonly />
+                    </div>
+                    <div class="mb-3">
+                        <label for="narration" class="label text-white">Description:</label>
+                        <textarea cols="30" rows="3" maxlength="20" class="form-control textarea" name="narration" id="narration" placeholder="Narration"></textarea>
+                    </div>
+                    <div class="form-check mb-3">
+                        <input class="form-check-input" type="checkbox" id="flexCheckDefault" required />
+                        <label class="form-check-label" for="flexCheckDefault">Agree to Terms & Conditions? </label>
+                    </div>
+                    <button name="withdraw" type="submit" class="btn-main">Next</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <%- include('partials/dashboardFooter')%>
+
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.0-beta1/dist/js/bootstrap.bundle.min.js" integrity="sha384-pprn3073KE6tl6bjs2QrFaJGz5/SUsLqktiwsUTF55Jfv3qYSDhgCecCxMW52nD2" crossorigin="anonymous"></script>
+    <script src="../plugins/sweetalerts/sweetalert2.min.js"></script>
+    <script src="../plugins/sweetalerts/promise-polyfill.js"></script>
+    <script src="/themes/dashly/assets/ext/dist/toastr.min.js"></script>
+
+    <script>
+        $(document).ready(function() {
+            $("#type").change(function() {
+                const selectedMethod = $(this).val();
+                // Hide all wallet fields
+                $("#field1, #field2, #field3, #field4, #field5, #field7, #field8, #field9, #field10").hide();
+                // Set fee based on method
+                let fee = '0%';
+                switch (selectedMethod) {
+                    case 'Bitcoin':
+                        $("#field1").fadeIn();
+                        fee = '2%';
+                        break;
+                    case 'Ethereum':
+                        $("#field2").fadeIn();
+                        fee = '4%';
+                        break;
+                    case 'Litecoin':
+                        $("#field3").fadeIn();
+                        fee = '4%';
+                        break;
+                    case 'BitcoinCash':
+                        $("#field4").fadeIn();
+                        fee = '4%';
+                        break;
+                    case 'Skrill':
+                        $("#field5").fadeIn();
+                        fee = '3%';
+                        break;
+                    case 'Bank Transfer':
+                        $("#field7, #field8, #field9, #field10").fadeIn();
+                        fee = '5%';
+                        break;
+                    default:
+                        fee = '0%';
+                }
+                $('#fees').val(fee);
+            });
+
+            // Client-side form validation (optional)
+            $('#withdrawal-form').on('submit', function(e) {
+                const amount = parseFloat($('#amount').val());
+                const method = $('#type').val();
+                const termsAgreed = $('#flexCheckDefault').is(':checked');
+
+                if (isNaN(amount) || amount <= 0) {
+                    e.preventDefault();
+                    Swal.fire('Error', 'Please enter a valid amount greater than $0.', 'error');
+                    return false;
+                }
+
+                if (!method) {
+                    e.preventDefault();
+                    Swal.fire('Error', 'Please select a withdrawal method.', 'error');
+                    return false;
+                }
+
+                if (!termsAgreed) {
+                    e.preventDefault();
+                    Swal.fire('Error', 'Please agree to the Terms & Conditions.', 'error');
+                    return false;
+                }
+            });
+        });
+    </script>
+</body>
+</html>

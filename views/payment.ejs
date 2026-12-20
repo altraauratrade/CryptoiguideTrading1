@@ -1,0 +1,333 @@
+<%- include('partials/dashboardHeader')%>
+
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.0-beta1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-0evHe/X+R7YkIZDRvuzKMRqM+OrBnVFBL6DOitfPri4tjfHxaWutUpFmBp4vmVor" crossorigin="anonymous" />
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <!-- SweetAlert for notifications -->
+    <link href="../plugins/sweetalerts/sweetalert.css" rel="stylesheet" type="text/css" />
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,600,700" rel="stylesheet" />
+    <!-- Custom Styles -->
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif !important;
+            background-image: radial-gradient(circle, rgba(0,0,0,1) 4%, rgba(121,123,135,1) 32%, rgba(0,0,0,1) 100%);
+        }
+
+        .header {
+            overflow: none;
+            background-color: none;
+            padding: 20px 10px;
+            padding-left: 5px;
+            position: fixed;
+        }
+
+        .header a.logo {
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .header-center {
+            float: left;
+        }
+
+        @media screen and (max-width: 500px) {
+            .header a {
+                float: none;
+                display: block;
+                text-align: left;
+            }
+
+            .header-right {
+                float: none;
+            }
+        }
+
+        .card {
+            background-color: #1a1a1a;
+            border: none;
+            border-radius: 10px;
+        }
+
+        .card-body {
+            padding: 1.5rem;
+        }
+
+        .avatar-img {
+            width: 100%;
+            max-width: 120px;
+            height: auto;
+            object-fit: contain;
+        }
+
+        .form-control, .input-group input {
+            background-color: #2a2a2a;
+            border-color: #444;
+            color: #dbdbdb;
+        }
+
+        .form-control:focus {
+            background-color: #2a2a2a;
+            border-color: #666;
+            color: #dbdbdb;
+            box-shadow: 0 0 5px rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-primary {
+            background-color: #007bff;
+            border-color: #007bff;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background-color: #0056b3;
+            border-color: #0056b3;
+        }
+
+        .alert-modern {
+            background-color: #2a2a2a;
+            border-left: 4px solid #007bff;
+            padding: 10px 15px;
+            border-radius: 5px;
+        }
+
+        .jumbotron {
+            padding-top: 80px;
+        }
+
+        /* Responsive Adjustments */
+        @media screen and (max-width: 992px) {
+            .card-body {
+                padding: 1.25rem;
+            }
+
+            .avatar-img {
+                max-width: 100px;
+            }
+
+            .display-5 {
+                font-size: 1.75rem;
+            }
+
+            .writer {
+                font-size: 1.5rem;
+            }
+        }
+
+        @media screen and (max-width: 576px) {
+            .card-body {
+                padding: 1rem;
+            }
+
+            .avatar-img {
+                max-width: 80px;
+            }
+
+            .display-5 {
+                font-size: 1.5rem;
+            }
+
+            .writer {
+                font-size: 1.25rem;
+            }
+
+            .alert-modern {
+                font-size: 0.9rem;
+            }
+
+            .form-group label {
+                font-size: 0.9rem;
+            }
+
+            .btn-primary {
+                font-size: 0.9rem;
+                padding: 8px 12px;
+            }
+        }
+    </style>
+    <title>Make Payment</title>
+</head>
+
+<body>
+    <!-- Navbar -->
+    <section class="navbar-top">
+        <div class="container">
+            <div class="navbar-left">
+                <a href="/navbarPage"><img src="assets/vector/hamburger.svg" alt="hamburger" class="hamburger" id="btn" /></a>
+            </div>
+            <div class="navbar-right"></div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="jumbotron" style="background-color: black;">
+        <div class="container">
+            <div class="content">
+                <h2 class="writer text-white mb-3">Make Payment</h2>
+                <hr class="bg-light" />
+                <%= include ("./partials/messages"); %>
+                <div class="row">
+                    <!-- Deposit Summary Card -->
+                    <div class="col-12 col-lg-6 mb-4">
+                        <div class="card bg-dark text-light border-0 shadow-sm">
+                            <div class="card-body p-3 p-md-4">
+                                <div class="d-flex flex-column flex-md-row justify-content-between align-items-center">
+                                    <div class="avatar avatar-lg text-bg-gray-300 d-flex align-items-center justify-content-center mb-3 mb-md-0">
+                                        <img src="data:image/jpeg;base64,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" alt="MatchlessFxMiner" class="avatar-img w-50 w-md-25">
+                                    </div>
+                                    <div class="text-center text-md-end">
+                                        <h1 id="depositAmount" class="display-5 mb-0">$0</h1>
+                                    </div>
+                                </div>
+                                <h3 class="card-title mt-3 mb-0" id="depositMethod">Method</h3>
+                                <span class="text-muted small" id="depositMethodSpan">Method</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Payment Form Card -->
+                    <div class="col-12 col-lg-6 mb-4">
+                        <div class="card bg-dark text-light border-0 shadow-sm">
+                            <div class="card-body p-3 p-md-4">
+                                <div class="alert alert-modern alert-primary mb-4">
+                                    <span class="badge badge-success badge-pill me-2">Your payment method</span>
+                                    <span class="alert-content" id="depositMethodAlert">Method</span>
+                                </div>
+                                <h6 class="mb-3">You are to make payment of <strong id="depositAmountStrong">$0</strong> using your selected payment method.</h6>
+                                <!-- Wallet Information -->
+                                <div id="walletAddresses">
+                                    <div class="mb-4 form-group" id="bitcoin-info" style="display: none;">
+                                        <h6 class="mt-3"><strong>Bitcoin Address:</strong></h6>
+                                        <div class="input-group">
+                                            <input type="text" class="form-control bg-dark text-light border-light" id="btcInput" value="bc1q5t5elladkus72sf3af07n7zslh9l6lxjqa560u" readonly>
+                                            <button class="btn btn-outline-success" onclick="copyAddress('btcInput')" type="button"><i class="fas fa-copy"></i></button>
+                                        </div>
+                                        <small class="text-muted"><strong>Network Type:</strong> BTC</small><br>
+                                        <img src="../wp-admin/uploads/BTC.jpg" alt="Bitcoin QR Code" class="avatar-img mt-2">
+                                    </div>
+                                    <div class="mb-4 form-group" id="ethereum-info" style="display: none;">
+                                        <h6 class="mt-3"><strong>Ethereum Address:</strong></h6>
+                                        <div class="input-group">
+                                            <input type="text" class="form-control bg-dark text-light border-light" id="ethInput" value="0x1d05064a0c0e90e8cc4920c4f572297a6842003e" readonly>
+                                            <button class="btn btn-outline-success" onclick="copyAddress('ethInput')" type="button"><i class="fas fa-copy"></i></button>
+                                        </div>
+                                        <small class="text-muted"><strong>Network Type:</strong> ERC20</small><br>
+                                        <img src="../wp-admin/uploads/ETH.jpg" alt="Ethereum QR Code" class="avatar-img mt-2">
+                                    </div>
+                                    <div class="mb-4 form-group" id="usdt-info" style="display: none;">
+                                        <h6 class="mt-3"><strong>USDT Address:</strong></h6>
+                                        <div class="input-group">
+                                            <input type="text" class="form-control bg-dark text-light border-light" id="usdtInput" value="TFSmyFWqEFcpg3PRyDhkMhaRanMcsKfXfA" readonly>
+                                            <button class="btn btn-outline-success" onclick="copyAddress('usdtInput')" type="button"><i class="fas fa-copy"></i></button>
+                                        </div>
+                                        <small class="text-muted"><strong>Network Type:</strong> TRC20</small><br>
+                                        <img src="../wp-admin/uploads/TRON.jpg" alt="USDT QR Code" class="avatar-img mt-2">
+                                    </div>
+                                </div>
+                                <!-- Payment Form -->
+                                <form method="post" action="/payment/<%=user._id%>" enctype="multipart/form-data" id="paymentForm" class="was-validated">
+                                    <div class="form-group mb-4">
+                                        <label for="image" class="form-label">Upload Payment Proof</label>
+                                        <input type="file" name="image" id="image" class="form-control bg-dark text-light border-light" accept="image/*" required>
+                                    </div>
+                                    <div class="form-group mb-4">
+                                        <label for="narration" class="form-label">Description</label>
+                                        <textarea name="narration" id="narration" cols="30" rows="3" maxlength="20" class="form-control bg-dark text-light border-light" placeholder="Narration"></textarea>
+                                    </div>
+                                    <input type="hidden" name="amount" id="formAmount">
+                                    <input type="hidden" name="type" id="formType">
+                                    <div class="form-group">
+                                        <input type="submit" class="btn btn-primary w-100 w-md-auto px-4" value="Mark as Completed">
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <%- include('partials/dashboardFooter')%>
+
+        <!-- Scripts -->
+        <script src="https://code.jquery.com/jquery-3.6.0.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.0-beta1/dist/js/bootstrap.bundle.min.js" integrity="sha384-pprn3073KE6tl6bjs2QrFaJGz5/SUsLqktiwsUTF55Jfv3qYSDhgCecCxMW52nD2" crossorigin="anonymous"></script>
+        <script src="../plugins/sweetalerts/sweetalert2.min.js"></script>
+        <script src="../plugins/sweetalerts/promise-polyfill.js"></script>
+        <script src="/themes/dashly/assets/ext/dist/toastr.min.js"></script>
+        
+        <script>
+    $(document).ready(function() {
+        try {
+            // Retrieve data from sessionStorage
+            const amount = sessionStorage.getItem('depositAmount') || '0';
+            const method = sessionStorage.getItem('depositMethod') || 'Unknown';
+
+            // Debugging: Log values to console
+            console.log('Retrieved from sessionStorage:', { amount, method });
+
+            // Update page elements
+            $('#depositAmount').text(`$${amount}`);
+            $('#depositAmountStrong').text(`$${amount}`);
+            $('#depositMethod').text(method);
+            $('#depositMethodSpan').text(method);
+            $('#depositMethodAlert').text(method);
+            $('#formAmount').val(amount);
+            $('#formType').val(method);
+
+            // Show only the relevant wallet address and QR code
+            $('#bitcoin-info, #ethereum-info, #usdt-info').hide();
+            switch (method) {
+                case 'Bitcoin':
+                    $('#bitcoin-info').show();
+                    break;
+                case 'Ethereum':
+                    $('#ethereum-info').show();
+                    break;
+                case 'USDT':
+                    $('#usdt-info').show();
+                    break;
+                default:
+                    console.warn('Unknown payment method:', method);
+                    toastr.error('Invalid payment method selected.');
+            }
+
+            // Handle form submission
+            $('#paymentForm').on('submit', function(e) {
+                const image = $('#image')[0].files[0];
+                if (!image) {
+                    e.preventDefault();
+                    toastr.error('Please upload a proof of payment.');
+                }
+            });
+
+            // Clear sessionStorage after loading to prevent stale data
+            sessionStorage.removeItem('depositAmount');
+            sessionStorage.removeItem('depositMethod');
+        } catch (error) {
+            console.error('Error in payment page script:', error);
+            toastr.error('An error occurred while loading payment details.');
+        }
+    });
+
+    // Copy address function
+    function copyAddress(inputId) {
+        try {
+            const copyText = document.getElementById(inputId);
+            copyText.select();
+            copyText.setSelectionRange(0, 99999); // For mobile devices
+            document.execCommand('copy');
+            Swal.fire('Copied', copyText.value, 'success');
+        } catch (error) {
+            console.error('Error copying address:', error);
+            Swal.fire('Error', 'Failed to copy address.', 'error');
+        }
+    }
+</script>
+</body>
+</html>
